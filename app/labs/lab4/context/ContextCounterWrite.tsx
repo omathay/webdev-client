@@ -17,9 +17,25 @@ export default function ContextCounterWrite() {
         type="button"
         onClick={() => setCount(count - 1)}
         id="wd-context-down-click"
-        className="rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
+        className="me-2 rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
       >
         Down
+      </button>
+      <button
+        type="button"
+        onClick={() => setCount(7)}
+        id="wd-context-reset-click"
+        className="me-2 rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
+      >
+        Reset
+      </button>
+      <button
+        type="button"
+        onClick={() => setCount(7)}
+        id="wd-context-reset-click-byowen"
+        className="rounded bg-yellow-600 px-3 py-1.5 text-sm font-medium text-black"
+        >
+        Reset
       </button>
     </div>
   );
