@@ -12,6 +12,7 @@ import ParentStateComponent from "./ParentStateComponent";
 import PassingDataOnEvent from "./PassingDataOnEvent";
 import PassingFunctions from "./PassingFunctions";
 import PropDrilling from "./PropDrilling";
+import ReduxExamples from "./redux/ReduxExamples";
 import StringStateVariables from "./StringStateVariables";
 import UrlEncoding from "./UrlEncoding";
 
@@ -34,6 +35,7 @@ export default function Lab4() {
       <PropDrilling />
       <UrlEncoding />
       <ContextExamples />
+      <ReduxExamples />
     </div>
   );
 }
