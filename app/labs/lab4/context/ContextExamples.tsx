@@ -6,6 +6,7 @@ import ContextCounterWrite from "./ContextCounterWrite";
 import { TodosProvider } from "./todosContext";
 import ReactContextTodoList from "./ReactContextTodoList";
 import ContextProfileForm from "./ContextProfileForm";
+import ZustandExamples from "../zustand/ZustandExamples";
 
 export default function ContextExamples() {
   return (
@@ -23,6 +24,7 @@ export default function ContextExamples() {
         <ReactContextTodoList />
       </TodosProvider>
       <ContextProfileForm/>
+      <ZustandExamples />
       <hr />
     </div>
   );
