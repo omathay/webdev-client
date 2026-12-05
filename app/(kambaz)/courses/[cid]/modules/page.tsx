@@ -1,15 +1,31 @@
 "use client";
 
+import { useState } from "react";
 import { useParams } from "next/navigation";
 import Module from "./Module";
 import Lesson from "./Lesson";
+import ModulesControls from "./ModulesControls";
 import * as db from "../../../database";
+const localModules: { name: string; course: string }[] = [];
 
 export default function Modules() {
   const { cid } = useParams();
+  const courseId = cid as string;
+  const [moduleName, setModuleName] = useState("");
+  
+
+  const addModule = () => {
+    localModules.push({ name: moduleName, course: courseId });
+    setModuleName("");
+  }
   const modules = db.modules.filter((module) => module.course === cid);
   return (
     <div>
+      <ModulesControls
+        moduleName={moduleName}
+        setModuleName={setModuleName}
+        addModule={addModule}
+      />
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -44,6 +60,11 @@ export default function Modules() {
               <Lesson key={lesson._id} title={lesson.name} />
             ))}
           </Module>
+        ))}
+        {localModules
+          .filter((m) => m.course === courseId)
+          .map((m, i) => (
+            <Module key={`local-${i}`} title={m.name} />
         ))}
       </ul>
     </div>
