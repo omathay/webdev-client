@@ -1,21 +1,51 @@
-import Link from "next/link";
-import * as db from "../../../../database";
+"use client";
 
-export default async function AssignmentEditor({
-  params,
-}: {
-  params: Promise<{ cid: string; aid: string }>;
-}) {
-  const { cid, aid } = await params;
-  const assignment = db.assignments.find((a) => a._id === aid);
+import { useState } from "react";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import { useAssignmentsStore } from "../../../../store/assignmentsStore";
+
+
+export default function AssignmentEditor() {
+  const { cid, aid } = useParams<{ cid: string; aid: string }>();
+  const router = useRouter();
+  const findAssignment = useAssignmentsStore((s) => s.findAssignment);
+  const addAssignment = useAssignmentsStore((s) => s.addAssignment);
+  const updateAssignment = useAssignmentsStore((s) => s.updateAssignment);
+
+  const existing = aid === "new" ? undefined : findAssignment(aid);
+
+  const [form, setForm] = useState({
+    title: existing?.title ?? "",
+    description: existing?.description ?? "",
+    points: existing?.points ?? 100,
+    due: existing?.due ?? "",
+    available: existing?.available ?? "",
+    availableUntil: existing?.availableUntil ?? "",
+  });
+
+  const save = () => {
+    if (existing) {
+      updateAssignment({ ...existing, ...form });
+    } else {
+      addAssignment({ ...form, course: cid });
+    }
+    router.push(`/courses/${cid}/assignments`);
+  };
   return (
     <div id="wd-assignments-editor">
       <label htmlFor="wd-name">Assignment Name</label>
-      <input id="wd-name" defaultValue={assignment?.title ?? ""} /> <br />
+            <input
+        id="wd-name"
+        value={form.title}
+        onChange={(e) => setForm({ ...form, title: e.target.value })}
+      />{" "}
+      <br />
       <p id="wd-assignment-id">Assignment id: {aid}</p>
       <textarea
         id="wd-description"
-        defaultValue={assignment?.description ?? ""}
+        value={form.description}
+        onChange={(e) => setForm({ ...form, description: e.target.value })}
         rows={8}
         className="w-full"
       /> <br />
@@ -26,7 +56,14 @@ export default async function AssignmentEditor({
               <label htmlFor="wd-points">Points</label>
             </td>
             <td>
-              <input id="wd-points" defaultValue={assignment?.points ?? 100} />
+              <input
+                id="wd-points"
+                type="number"
+                value={form.points}
+                onChange={(e) =>
+                  setForm({ ...form, points: Number(e.target.value) })
+                }
+              />
             </td>
           </tr>
           <tr>
@@ -37,7 +74,8 @@ export default async function AssignmentEditor({
               <input
                 type="date"
                 id="wd-due-date"
-                defaultValue={assignment?.due}
+                value={form.due}
+                onChange={(e) => setForm({ ...form, due: e.target.value })}
               />
             </td>
           </tr>
@@ -49,7 +87,25 @@ export default async function AssignmentEditor({
               <input
                 type="date"
                 id="wd-available-from"
-                defaultValue={assignment?.available}
+                value={form.available}
+                onChange={(e) =>
+                  setForm({ ...form, available: e.target.value })
+                }
+              />
+            </td>
+          </tr>
+                    <tr>
+            <td align="right" valign="top">
+              <label htmlFor="wd-available-until">Available until</label>
+            </td>
+            <td>
+              <input
+                type="date"
+                id="wd-available-until"
+                value={form.availableUntil}
+                onChange={(e) =>
+                  setForm({ ...form, availableUntil: e.target.value })
+                }
               />
             </td>
           </tr>
@@ -59,9 +115,9 @@ export default async function AssignmentEditor({
       <Link href={`/courses/${cid}/assignments`} id="wd-cancel">
         Cancel
       </Link>{" "}
-      <Link href={`/courses/${cid}/assignments`} id="wd-save">
+      <button type="button" id="wd-save" onClick={save}>
         Save
-      </Link>
+      </button>
     </div>
   );
 }
