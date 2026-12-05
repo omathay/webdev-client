@@ -15,6 +15,7 @@ const emptyCourse: Course = {
   credits: 4,
   description: "New Description",
   image: "/images/reactjs.jpg",
+  term: "Spring 2023",
 };
 
 type CoursesStore = {
