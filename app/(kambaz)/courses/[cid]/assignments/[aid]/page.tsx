@@ -13,7 +13,8 @@ export default function AssignmentEditor() {
   const addAssignment = useAssignmentsStore((s) => s.addAssignment);
   const updateAssignment = useAssignmentsStore((s) => s.updateAssignment);
 
-  const existing = aid === "new" ? undefined : findAssignment(aid);
+    const found = aid === "new" ? undefined : findAssignment(aid);
+  const existing = found?.course === cid ? found : undefined;
 
   const [form, setForm] = useState({
     title: existing?.title ?? "",
