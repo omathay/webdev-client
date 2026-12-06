@@ -63,13 +63,20 @@ const input = "rounded border border-gray-400 px-2 py-1";
       </div>
       <h4>Module on my own</h4>
       <div className="flex flex-wrap items-center gap-2 mb-2">
-        <a id="wd-retrieve-module" className={btn}
-          href={MODULE_API_URL}>Get Module</a>
-        <a id="wd-retrieve-module-name" className={btn}
-          href={`${MODULE_API_URL}/name`}>Get Module Name</a>
+        <a id="wd-retrieve-module" 
+          className={btn}
+          href={MODULE_API_URL}>
+          Get Module
+        </a>
+        <a id="wd-retrieve-module-name" 
+          className={btn}
+          href={`${MODULE_API_URL}/name`}>
+          Get Module Name
+        </a>
       </div>
       <div className="flex flex-wrap items-center gap-2 mb-2">
-        <input id="wd-module-name" className={input}
+        <input id="wd-module-name" 
+          className={input}
           value={module.name}
           onChange={(e) => setModule({ ...module, name: e.target.value })} />
         <a id="wd-update-module-name" className={btn}
@@ -77,10 +84,12 @@ const input = "rounded border border-gray-400 px-2 py-1";
           Update Module Name</a>
       </div>
       <div className="flex flex-wrap items-center gap-2 mb-2">
-        <input id="wd-module-description" className={input}
+        <input id="wd-module-description" 
+          className={input}
           value={module.description}
           onChange={(e) => setModule({ ...module, description: e.target.value })} />
-        <a id="wd-update-module-description" className={btn}
+        <a id="wd-update-module-description" 
+          className={btn}
           href={`${MODULE_API_URL}/description/${encodeURIComponent(module.description)}`}>
           Update Module Description</a>
       </div>
