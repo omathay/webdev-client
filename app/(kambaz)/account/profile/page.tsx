@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAccountContext, type User } from "../AccountContext";
+import * as client from "../client";
 
 export default function Profile() {
   const { currentUser } = useAccountContext();
@@ -23,9 +24,15 @@ function ProfileForm({ user }: { user: User }) {
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
 
-  const signout = () => {
+  const signout = async () => {
+    await client.signout();
     setCurrentUser(null);
     router.push("/account/signin");
+  };
+
+  const updateProfile = async () => {
+    const user = await client.updateUser(profile);
+    setCurrentUser(user);
   };
 
   return (

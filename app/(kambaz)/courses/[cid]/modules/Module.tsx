@@ -2,7 +2,13 @@ import ModuleControlButtons from "./ModuleControlButtons";
 import Lesson from "./Lesson";
 import { useModulesStore, type CourseModule } from "../../../store/modulesStore";
 
-export default function Module({ module }: { module: CourseModule }) {
+export default function Module({
+  module,
+  deleteModule,
+}: {
+  module: CourseModule;
+  deleteModule: (moduleId: string) => void;
+}) {
   const updateModule = useModulesStore((state) => state.updateModule);
   return (
     <li className="wd-module mb-5 overflow-hidden border border-neutral-400 p-0 text-xl">
@@ -26,7 +32,7 @@ export default function Module({ module }: { module: CourseModule }) {
           )}
         </span>
         <span className="ms-2 flex items-center gap-2">
-          <ModuleControlButtons moduleId={module._id} />
+          <ModuleControlButtons moduleId={module._id} deleteModule={deleteModule} />  
         </span>
       </div>
       <ul className="wd-lessons m-0 list-none p-0">

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useAssignmentsStore } from "../../../../store/assignmentsStore";
-
+import * as client from "../../../client";
 
 export default function AssignmentEditor() {
   const { cid, aid } = useParams<{ cid: string; aid: string }>();
@@ -25,14 +25,17 @@ export default function AssignmentEditor() {
     availableUntil: existing?.availableUntil ?? "",
   });
 
-  const save = () => {
-    if (existing) {
-      updateAssignment({ ...existing, ...form });
-    } else {
-      addAssignment({ ...form, course: cid });
-    }
-    router.push(`/courses/${cid}/assignments`);
-  };
+    const save = async () => {
+      if (existing) {
+        const saved = await client.updateAssignment({ ...existing, ...form });
+        updateAssignment(saved);
+      } else {
+        const created = await client.createAssignmentForCourse(cid, form);
+        addAssignment(created);
+      }
+      router.push(`/courses/${cid}/assignments`);
+    };
+
   return (
     <div id="wd-assignments-editor">
       <label htmlFor="wd-name">Assignment Name</label>

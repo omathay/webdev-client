@@ -9,22 +9,21 @@ export type Assignment = (typeof assignmentsJson)[number] & {
 
 type AssignmentsStore = {
   assignments: Assignment[];
-  addAssignment: (assignment: Omit<Assignment, "_id">) => void;
+  addAssignment: (assignment: Assignment) => void;
+  setAssignments: (assignments: Assignment[]) => void;
   deleteAssignment: (assignmentId: string) => void;
   updateAssignment: (assignment: Assignment) => void;
   findAssignment: (assignmentId: string) => Assignment | undefined;
 };
 
 export const useAssignmentsStore = create<AssignmentsStore>((set, get) => ({
-  assignments: assignmentsJson as Assignment[],
+  assignments: [],
 
   addAssignment: (assignment) =>
     set((state) => ({
-      assignments: [
-        ...state.assignments,
-        { ...assignment, _id: crypto.randomUUID() },
-      ],
+      assignments: [...state.assignments, assignment],
     })),
+  setAssignments: (assignments) => set({ assignments }),
 
   deleteAssignment: (assignmentId) =>
     set((state) => ({
