@@ -41,8 +41,18 @@ export default function Dashboard() {
     if (!showAll) setCourses(courses.filter((c) => c._id !== courseId));
   };
   useEffect(() => {
+    const load = async () => {
+      try {
+        const mine = await client.findMyCourses();
+        setMyCourseIds(mine.map((c: Course) => c._id));
+        setCourses(showAll ? await client.fetchAllCourses() : mine);
+      } catch {
+        setMyCourseIds([]);
+        setCourses([]);
+      }
+    };
     load();
-  }, [currentUser, showAll]);
+  }, [currentUser, showAll, setCourses]);
     
   return (
     <div id="wd-dashboard">
