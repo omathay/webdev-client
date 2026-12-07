@@ -1,5 +1,8 @@
 import Link from "next/link";
 
+const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
+
+
 export default function Labs() {
   return (
     <div id="wd-labs">
@@ -35,6 +38,26 @@ export default function Labs() {
             rel="noreferrer"
           >
             GitHub repository
+          </a>
+        </li>
+                <li>
+          <a
+            href="https://github.com/omathay/webdev-server"
+            id="wd-github-node"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Node GitHub repository
+          </a>
+        </li>
+        <li>
+          <a
+            href={HTTP_SERVER}
+            id="wd-render-link"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Render server (root URL)
           </a>
         </li>
       </ul>
