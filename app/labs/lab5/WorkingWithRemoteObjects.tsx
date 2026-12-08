@@ -5,19 +5,19 @@ const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
 
 export default function WorkingWithRemoteObjects() {
   const [assignment, setAssignment] = useState({
-  id: 1, title: "NodeJS Assignment",
-  description: "Create a NodeJS server with ExpressJS",
-  due: "2021-10-10", completed: false, score: 0,
-});
-const ASSIGNMENT_API_URL = `${HTTP_SERVER}/lab5/assignment`;
-const [module, setModule] = useState({
-  id: "M101", name: "Intro to Web Development",
-  description: "Learn HTML, CSS, JavaScript and React",
-  course: "CS4550",
-});
-const MODULE_API_URL = `${HTTP_SERVER}/lab5/module`;
-const btn = "rounded bg-blue-600 px-3 py-1.5 text-sm text-white";
-const input = "rounded border border-gray-400 px-2 py-1";
+    id: 1, title: "NodeJS Assignment",
+    description: "Create a NodeJS server with ExpressJS",
+    due: "2021-10-10", completed: false, score: 0,
+  });
+  const ASSIGNMENT_API_URL = `${HTTP_SERVER}/lab5/assignment`;
+  const [module, setModule] = useState({
+    id: "M101", name: "Intro to Web Development",
+    description: "Learn HTML, CSS, JavaScript and React",
+    course: "CS4550",
+  });
+  const MODULE_API_URL = `${HTTP_SERVER}/lab5/module`;
+  const btn = "rounded bg-blue-600 px-3 py-1.5 text-sm text-white";
+  const input = "rounded border border-gray-400 px-2 py-1";
   return (
     <div id="wd-working-with-objects">
       <h3>Working with Remote Objects</h3>

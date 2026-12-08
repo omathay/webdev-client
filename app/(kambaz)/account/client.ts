@@ -29,3 +29,17 @@ export const signout = async () => {
   const response = await axiosWithCredentials.post(`${USERS_API}/signout`);
   return response.data;
 };
+
+export const findAllUsers = async () => {
+  const response = await axiosWithCredentials.get(USERS_API);
+  return response.data;
+};
+
+export const findUsersByRole = async (role: string) => {
+  const response = await axiosWithCredentials.get(USERS_API, { params: { role } });
+  return response.data;
+};
+export const findUsersByPartialName = async (name: string) => {
+  const response = await axiosWithCredentials.get(USERS_API, { params: { name } });
+  return response.data;
+};
