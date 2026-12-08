@@ -43,3 +43,18 @@ export const findUsersByPartialName = async (name: string) => {
   const response = await axiosWithCredentials.get(USERS_API, { params: { name } });
   return response.data;
 };
+export const findUserById = async (id: string) => {
+  const response = await axiosWithCredentials.get(`${USERS_API}/${id}`);
+  return response.data;
+};
+export const deleteUser = async (userId: string) => {
+  const response = await axiosWithCredentials.delete(`${USERS_API}/${userId}`);
+  return response.data;
+};
+export const createUser = async (user: Partial<{
+  firstName: string; lastName: string; username: string;
+  password: string; section: string; role: string; email: string;
+}>) => {
+  const response = await axiosWithCredentials.post(USERS_API, user);
+  return response.data;
+};

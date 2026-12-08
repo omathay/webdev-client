@@ -9,6 +9,7 @@ export type User = {
   lastName: string;
   username: string;
   role: string;
+  email?: string;
   loginId?: string;
   section?: string;
   lastActivity?: string;
@@ -45,10 +46,28 @@ export default function Users() {
       fetchUsers();
     }
   };
+  const createUser = async () => {
+    const user = await client.createUser({
+      firstName: "New",
+      lastName: `User ${users.length + 1}`,
+      username: `newuser${Date.now()}`,
+      password: "password123",
+      section: "S101",
+      role: "STUDENT",
+    });
+    setUsers([...users, user]);
+  };
 
   return (
     <div id="wd-account-users">
       <h3>Users</h3>
+      <button
+        type="button"
+        onClick={() => void createUser()}
+        id="wd-add-people"
+        className="float-end rounded bg-red-600 px-3 py-1.5 text-sm text-white">
+        + Users
+      </button>
       <input
         onChange={(e) => filterUsersByName(e.target.value)}
         value={name}
