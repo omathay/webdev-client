@@ -13,10 +13,10 @@ export default function Modules() {
   const setModules = useModulesStore((state) => state.setModules);
   const deleteModule = useModulesStore((state) => state.deleteModule);
   const updateModule = useModulesStore((state) => state.updateModule);
-  useEffect(() => {
   const load = async () => {
     setModules(await client.findModulesForCourse(cid as string));
-    };
+  };
+  useEffect(() => {
     load();
   }, [cid]);
   const onRemoveModule = async (moduleId: string) => {

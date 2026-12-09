@@ -27,8 +27,9 @@ export default function AssignmentEditor() {
 
     const save = async () => {
       if (existing) {
-        const saved = await client.updateAssignment({ ...existing, ...form });
-        updateAssignment(saved);
+        const updated = { ...existing, ...form };
+        await client.updateAssignment(updated);
+        updateAssignment(updated);
       } else {
         const created = await client.createAssignmentForCourse(cid, form);
         addAssignment(created);
