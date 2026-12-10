@@ -38,14 +38,14 @@ export default function CoursesLayout({
     };
     load();
   }, [currentUser]);
-  const allowed =
-  !currentUser || (enrolledIds !== null && enrolledIds.includes(courseId));
+  const loading = !!currentUser && enrolledIds === null;
+  const allowed = !currentUser || (enrolledIds ?? []).includes(courseId);
 
   useEffect(() => {
-    if (!allowed) router.replace("/dashboard");
-  }, [allowed, router]);
+    if (!loading && !allowed) router.replace("/dashboard");
+  }, [loading, allowed, router]);
 
-  if (!allowed) return null;
+  if (loading || !allowed) return null;
 
   return (
     <div id="wd-courses">
