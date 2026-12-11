@@ -6,9 +6,11 @@ import { useModulesStore } from "../../../store/modulesStore";
 export default function ModuleControlButtons({
   moduleId,
   deleteModule,
+  addLesson,
 }: {
   moduleId: string;
   deleteModule: (moduleId: string) => void;
+  addLesson: () => void;
 }) {
   const editModule = useModulesStore((state) => state.editModule);
   return (
@@ -24,7 +26,11 @@ export default function ModuleControlButtons({
         title="Delete module"
       />
       <FaCheckCircle className="text-green-600" />
-      <BsPlus className="text-3xl" />
+      <BsPlus 
+        className="cursor-pointer text-3xl"
+        onClick={addLesson}
+        title="Add lesson" 
+        />
       <IoEllipsisVertical className="text-xl" />
     </div>
   );

@@ -65,17 +65,12 @@ function ProfileForm({ user }: { user: User }) {
         value={profile.email}
         onChange={(e) => setProfile({ ...profile, email: e.target.value })}
       />
-      <select
-        id="wd-role"
-        value={profile.role}
-        onChange={(e) => setProfile({ ...profile, role: e.target.value })}
-      >
-        <option value="STUDENT">Student</option>
-        <option value="TA">TA</option>
-        <option value="FACULTY">Faculty</option>
-        <option value="ADMIN">Admin</option>
-        <option value="USER">User</option>
-      </select>
+      <div id="wd-role">Role: {profile.role}</div>
+      <button 
+        type="button" 
+        onClick={updateProfile} 
+        id="wd-update-profile-btn">Update
+      </button>
       <button type="button" onClick={signout} id="wd-signout-btn">
         Sign out
       </button>

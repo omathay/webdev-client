@@ -6,9 +6,11 @@ import Module from "./Module";
 import ModulesControls from "./ModulesControls";
 import { useModulesStore, type CourseModule } from "../../../store/modulesStore";
 import * as client from "../../client";
+import { useRole } from "../../../account/roles";
 
 export default function Modules() {
   const { cid } = useParams();
+  const { isFaculty } = useRole();
   const modules = useModulesStore((state) => state.modules);
   const setModules = useModulesStore((state) => state.setModules);
   const deleteModule = useModulesStore((state) => state.deleteModule);
@@ -24,15 +26,17 @@ export default function Modules() {
     deleteModule(moduleId);
   };
   const onUpdateModule = async (module: CourseModule) => {
-    const saved = await client.updateModule(module);
+    const saved = { ...module, editing: false};
+    await client.updateModule(saved);
     updateModule(saved);
   };
+
   return (
     <div className="wd-modules">
-      <ModulesControls />
+      {isFaculty && <ModulesControls /> }
       <ul id="wd-modules" className="m-0 list-none p-0">
         {modules.map((module: CourseModule) => (
-          <Module key={module._id} module={module} deleteModule={onRemoveModule} />
+          <Module key={module._id} module={module} deleteModule={onRemoveModule} saveModule={onUpdateModule}/>
         ))}
       </ul>
     </div>

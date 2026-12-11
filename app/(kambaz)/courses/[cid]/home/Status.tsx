@@ -1,3 +1,5 @@
+"use client";
+
 import { FaCheckCircle } from "react-icons/fa";
 import { MdDoNotDisturbAlt } from "react-icons/md";
 import { LiaFileImportSolid } from "react-icons/lia";
@@ -6,8 +8,12 @@ import { TfiTarget } from "react-icons/tfi";
 import { IoStatsChartSharp } from "react-icons/io5";
 import { IoMegaphoneOutline } from "react-icons/io5";
 import { FaRegBell, FaRegLightbulb } from "react-icons/fa";
+import { useRole} from "../../../account/roles";
 
 export default function CourseStatus() {
+  const {isFaculty} = useRole();
+  if (!isFaculty) return null;
+
   return (
     <div id="wd-course-status">
       <h2 className="mb-3 text-xl font-semibold">Course Status</h2>

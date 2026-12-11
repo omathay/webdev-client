@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as client from "../client";
 import { useAccountContext } from "../AccountContext";
+import axios from "axios";
 
 export default function Signin() {
   const [credentials, setCredentials] = useState({
@@ -13,17 +14,28 @@ export default function Signin() {
   });
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
+  const [error, setError] = useState("");
   
   const signin = async () => {
-    const user = await client.signin(credentials);
-    if (!user) return;
-    setCurrentUser(user);
-    router.push("/dashboard");
+    try {
+      const user = await client.signin(credentials);
+      if (!user) return;
+      setError("");
+      setCurrentUser(user);
+      router.push("/dashboard");
+    } catch (e) {
+      setError(
+        axios.isAxiosError(e)
+          ? e.response?.data?.message ?? "Sign in failed"
+          : "Sign in failed"
+      )
+    }
   };
 
   return (
     <div id="wd-signin-screen">
       <h3>Sign in</h3>
+      {error && <p id="wd-signin-error" className="text-red-600">{error}</p>}
       <input
         placeholder="username"
         id="wd-username"

@@ -3,6 +3,8 @@ import Image from "next/image";
 import * as coursesClient from "../courses/client";
 import { useAccountContext } from "../account/AccountContext";
 import type { Course } from "../store/coursesStore";
+import {useRole} from "../account/roles";
+
 export default function CourseCard({
   course,
   enrolledIds,
@@ -17,6 +19,7 @@ export default function CourseCard({
   onDelete: () => void;
 }) {
   const { currentUser } = useAccountContext();
+  const {isFaculty, isStudent} = useRole();
   const enrolled = currentUser
     ? enrolledIds.includes(course._id)
     : null;
@@ -59,29 +62,33 @@ export default function CourseCard({
           <button type="button" className="inline-flex items-center justify-center rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white">
             Go
           </button>
-          <button
-            type="button"
-            id="wd-edit-course-click"
-            className="ms-2 inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
-            onClick={(event) => {
-              event.preventDefault();
-              onEdit();
-            }}
-          >
-            Edit
-          </button>
-          <button
-            type="button"
-            id="wd-delete-course-click"
-            className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
-            onClick={(event) => {
-              event.preventDefault();
-              onDelete();
-            }}
-          >
-            Delete
-          </button>
-          {enrolled !== null && (
+          {isFaculty && (
+            <>
+            <button
+              type="button"
+              id="wd-edit-course-click"
+              className="ms-2 inline-flex items-center justify-center rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium"
+              onClick={(event) => {
+                event.preventDefault();
+                onEdit();
+              }}
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              id="wd-delete-course-click"
+              className="ms-2 inline-flex items-center justify-center rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
+              onClick={(event) => {
+                event.preventDefault();
+                onDelete();
+              }}
+            >
+              Delete
+            </button>
+            </>
+          )}
+          {isStudent && enrolled !== null && (
             <button
               type="button"
               id="wd-enrollment-click"
