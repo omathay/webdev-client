@@ -18,28 +18,29 @@ export default function CoursesLayout({
   const { cid } = useParams();
   const courseId = typeof cid === "string" ? cid : "";
   const courses = useCoursesStore((state) => state.courses);
-  const course = courses.find((c) => c._id === courseId);
+  const storeCourse = courses.find((c) => c._id === courseId);
   const [showCourseNav, setShowCourseNav] = useState(true);
   const { currentUser } = useAccountContext();
   const router = useRouter();
-  const [enrolledIds, setEnrolledIds] = useState<string[] | null>(null);
+  const [myCourses, setMyCourses] = useState<{ _id: string; name: string }[] | null>(null);
   useEffect(() => {
     if (!currentUser) {
-      setEnrolledIds(null);
+      setMyCourses(null);
       return;
     }
     const load = async () => {
       try {
         const mine = await client.findMyCourses();
-        setEnrolledIds(mine.map((c: { _id: string }) => c._id));
+        setMyCourses(mine.filter(Boolean));
       } catch {
-        setEnrolledIds([]);
+        setMyCourses([]);
       }
     };
     load();
   }, [currentUser]);
-  const loading = !!currentUser && enrolledIds === null;
-  const allowed = !currentUser || (enrolledIds ?? []).includes(courseId);
+  const loading = !!currentUser && myCourses === null;
+  const allowed = !currentUser || (myCourses ?? []).some((c) => c._id === courseId);
+  const course = storeCourse ?? myCourses?.find((c) => c._id === courseId);
 
   useEffect(() => {
     if (!loading && !allowed) router.replace("/dashboard");
