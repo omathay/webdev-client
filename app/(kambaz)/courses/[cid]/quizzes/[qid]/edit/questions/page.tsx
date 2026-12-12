@@ -14,6 +14,7 @@ export default function QuizQuestionsEditor() {
     const router = useRouter();
     const [questions, setQuestions] = useState<QuizQuestion[] | null>(null);
     const [editing, setEditing] = useState<string[]>([]);
+    const [brandNew, setBrandNew] = useState<string[]>([]);
     const setPoints = useSetQuizPoints();
 
     useEffect(() => {
@@ -40,13 +41,23 @@ export default function QuizQuestionsEditor() {
         const question = newQuestion();
         changeQuestions([...questions, question]);
         setEditing([...editing, question._id]);
+        setBrandNew([...brandNew, question._id]);
     };
 
     const closeEditor = (id: string) => setEditing(editing.filter((e) => e !== id));
 
     const updateQuestion = (updated: QuizQuestion) => {
         changeQuestions(questions.map((q) => (q._id === updated._id ? updated : q)));
+        setBrandNew(brandNew.filter((id) => id !== updated._id));
         closeEditor(updated._id);
+    };
+
+    const cancelQuestion = (id: string) => {
+        if (brandNew.includes(id)) {
+            changeQuestions(questions.filter((q) => q._id !== id));
+            setBrandNew(brandNew.filter((b) => b !== id));
+        }
+        closeEditor(id);
     };
 
     const deleteQuestion = (id: string) => {
@@ -73,7 +84,7 @@ export default function QuizQuestionsEditor() {
                         <QuestionEditor
                             key={q._id}
                             question={q}
-                            onCancel={() => closeEditor(q._id)}
+                            onCancel={() => cancelQuestion(q._id)}
                             onSave={updateQuestion}
                         />
                     ) : (
